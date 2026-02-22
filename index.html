@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Budget Manager - Professional Financial Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">💰</span>
+                <span class="logo-text">PENNYWISE </span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#dashboard" class="nav-link" data-page="dashboard">Dashboard</a></li>
+                <li><a href="#expenses" class="nav-link" data-page="expenses">Expenses</a></li>
+                <li><a href="#reports" class="nav-link" data-page="reports">Reports</a></li>
+                <li><a href="#settings" class="nav-link" data-page="settings">Settings</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">Master Your Money</h1>
+                    <p class="hero-subtitle">Take control of your finances with intelligent budget management</p>
+                    <button class="btn btn-primary btn-large" onclick="navigate('dashboard')">Get Started</button>
+                </div>
+                <div class="hero-background"></div>
+            </div>
+
+            <section class="features-section">
+                <h2>Why Choose Smart Budget?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Smart Budgeting</h3>
+                        <p>Intelligent 50/30/20 budget split based on your income</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3>Detailed Reports</h3>
+                        <p>Visualize spending patterns with beautiful charts</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💳</div>
+                        <h3>Expense Tracking</h3>
+                        <p>Log and categorize expenses instantly</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Goal Setting</h3>
+                        <p>Set financial goals and track your progress</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Secure & Private</h3>
+                        <p>Your financial data is encrypted and protected</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Mobile Ready</h3>
+                        <p>Manage budget anywhere, anytime</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pricing-section">
+                <h2>Simple Pricing</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Free</h3>
+                        <div class="price">₹0<span>/month</span></div>
+                        <ul class="price-features">
+                            <li>✓ Basic Budget Tracking</li>
+                            <li>✓ Up to 50 Expenses</li>
+                            <li>✓ Monthly Reports</li>
+                        </ul>
+                        <button class="btn btn-outline">Start Free</button>
+                    </div>
+                    <div class="pricing-card featured">
+                        <h3>Pro</h3>
+                        <div class="price">₹999<span>/month</span></div>
+                        <ul class="price-features">
+                            <li>✓ Unlimited Expenses</li>
+                            <li>✓ Advanced Analytics</li>
+                            <li>✓ Goal Tracking</li>
+                            <li>✓ Priority Support</li>
+                        </ul>
+                        <button class="btn btn-primary">Upgrade Now</button>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- DASHBOARD PAGE -->
+        <section id="dashboard" class="page">
+            <div class="page-header">
+                <h1>Dashboard</h1>
+                <p>Your financial overview at a glance</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Salary Input -->
+                <div class="card card-wide">
+                    <h2>Monthly Income</h2>
+                    <div class="input-group">
+                        <input type="number" id="salary" placeholder="Enter your monthly salary" inputmode="decimal">
+                        <button class="btn btn-primary" onclick="calculateBudget()">Calculate</button>
+                    </div>
+                    <div id="error" class="error-message"></div>
+                </div>
+
+                <!-- Budget Cards -->
+                <div class="bucket-card needs">
+                    <div class="bucket-header">
+                        <h3>Needs</h3>
+                        <span class="budget-percentage">50%</span>
+                    </div>
+                    <div class="bucket-amount" id="needs-amount">₹0.00</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="needs-bar"></div>
+                    </div>
+                    <p class="bucket-description">Essential expenses</p>
+                </div>
+
+                <div class="bucket-card wants">
+                    <div class="bucket-header">
+                        <h3>Wants</h3>
+                        <span class="budget-percentage">30%</span>
+                    </div>
+                    <div class="bucket-amount" id="wants-amount">₹0.00</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="wants-bar"></div>
+                    </div>
+                    <p class="bucket-description">Entertainment & lifestyle</p>
+                </div>
+
+                <div class="bucket-card savings">
+                    <div class="bucket-header">
+                        <h3>Savings</h3>
+                        <span class="budget-percentage">20%</span>
+                    </div>
+                    <div class="bucket-amount" id="savings-amount">₹0.00</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="savings-bar"></div>
+                    </div>
+                    <p class="bucket-description">Future & emergency funds</p>
+                </div>
+
+                <!-- Total Summary -->
+                <div class="card card-wide summary-card">
+                    <div class="summary-item">
+                        <span>Total Monthly Income</span>
+                        <div class="summary-amount" id="total-amount">₹0.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPENSES PAGE -->
+        <section id="expenses" class="page">
+            <div class="page-header">
+                <h1>Expenses</h1>
+                <p>Track and manage your spending</p>
+            </div>
+
+            <div class="expenses-container">
+                <div class="add-expense-form card">
+                    <h2>Add New Expense</h2>
+                    <form id="expenseForm" onsubmit="addExpense(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Description</label>
+                                <input type="text" id="expenseDesc" placeholder="e.g., Groceries, Rent, Gas, Dining out" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Amount</label>
+                                <input type="number" id="expenseAmount" placeholder="0.00" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Category</label>
+                                <p style="font-size: 0.85rem; color: #666; margin: 5px 0 8px 0;">Choose: Needs (essentials), Wants (lifestyle), or Savings (future)</p>
+                                <select id="expenseCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="needs">Needs - Essential expenses (rent, food, utilities)</option>
+                                    <option value="wants">Wants - Entertainment & lifestyle (movies, dining out)</option>
+                                    <option value="savings">Savings - Future & emergency funds</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="expenseDate" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Add Expense</button>
+                    </form>
+                </div>
+
+                <div class="expenses-list card">
+                    <h2>Recent Expenses</h2>
+                    <div id="expensesList" class="expenses-table">
+                        <p class="empty-state">No expenses yet. Start tracking your spending!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORTS PAGE -->
+        <section id="reports" class="page">
+            <div class="page-header">
+                <h1>Reports</h1>
+                <p>Analyze your spending patterns</p>
+            </div>
+
+            <div class="reports-container">
+                <div class="card card-wide">
+                    <h2>Spending Overview</h2>
+                    <div class="chart-placeholder" id="chartContainer">
+                        <p>📊 Chart will appear here</p>
+                        <p style="font-size: 0.9rem; color: #666;">Track expenses to see your spending distribution</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Spent</h3>
+                        <div class="stat-amount" id="totalSpent">₹0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Needs Spent</h3>
+                        <div class="stat-amount" id="needsSpent">₹0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Wants Spent</h3>
+                        <div class="stat-amount" id="wantsSpent">₹0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Savings Spent</h3>
+                        <div class="stat-amount" id="savingsSpent">₹0.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section id="settings" class="page">
+            <div class="page-header">
+                <h1>Settings</h1>
+                <p>Customize your experience</p>
+            </div>
+
+            <div class="settings-container">
+                <div class="card">
+                    <h2>Account Settings</h2>
+                    <div class="settings-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com" id="userEmail">
+                    </div>
+                    <div class="settings-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Your Name" id="userName">
+                    </div>
+                    <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+                </div>
+
+                <div class="card">
+                    <h2>Budget Settings</h2>
+                    <div class="settings-group">
+                        <label>Needs Percentage</label>
+                        <div class="input-group">
+                            <input type="number" id="needsPercent" min="0" max="100" value="50">
+                            <span>%</span>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <label>Wants Percentage</label>
+                        <div class="input-group">
+                            <input type="number" id="wantsPercent" min="0" max="100" value="30">
+                            <span>%</span>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <label>Savings Percentage</label>
+                        <div class="input-group">
+                            <input type="number" id="savingsPercent" min="0" max="100" value="20">
+                            <span>%</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveBudgetSettings()">Update Budget</button>
+                </div>
+
+                <div class="card">
+                    <h2>Data Management</h2>
+                    <p style="margin-top: 0;">Manage your data and preferences</p>
+                    <div class="button-group">
+                        <button class="btn btn-outline" onclick="exportData()">Export Data</button>
+                        <button class="btn btn-danger" onclick="clearAllData()">Clear All Data</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Smart Budget Manager. All rights reserved.</p>
+            <ul class="footer-links">
+                <li><a href="#privacy">Privacy Policy</a></li>
+                <li><a href="#terms">Terms of Service</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
